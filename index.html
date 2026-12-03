@@ -228,12 +228,12 @@ var DON_DEST='maxime.russo49@gmail.com';
     var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Envoi en cours…';
     var data={'Prénom':f.prenom.value.trim(),'Nom':f.nom.value.trim(),'email':f.email.value.trim(),'Montant du don (euros)':mt.value,'Téléphone':form.tel.value.trim(),'Adresse':form.adresse.value.trim(),'_subject':'Demande de don – casclaa.fr','_template':'table','_honey':form._honey.value};
     fetch('https://formsubmit.co/ajax/'+DON_DEST,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(j){ if(j&&j.success==='false') throw 0;
+      .then(function(r){ return r.text().then(function(t){ var j=null; try{j=JSON.parse(t);}catch(x){} if(!r.ok||(j&&String(j.success)==='false')){ throw new Error('HTTP '+r.status+' – '+((j&&j.message)||t.slice(0,200)||'réponse vide')); } return j; }); })
+      .then(function(j){
         status.className='ok'; status.textContent='Votre demande a bien été transmise. Nous vous enverrons notre RIB par mail.';
         form.reset(); mt.value='10'; touched={}; attempted=false;
         form.querySelectorAll('.field').forEach(function(b){b.classList.remove('invalid');}); form.querySelectorAll('.err').forEach(function(x){x.hidden=true;}); })
-      .catch(function(){ status.className='ko'; status.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.'; })
+      .catch(function(e){ console.error(e); status.className='ko'; status.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.'; var d=document.createElement('small'); d.style.display='block'; d.style.fontWeight='400'; d.textContent='Détail technique : '+(e&&e.message?e.message:e); status.appendChild(d); })
       .finally(function(){ btn.disabled=false; btn.textContent='Envoyer ma demande'; });
   });
 })();
