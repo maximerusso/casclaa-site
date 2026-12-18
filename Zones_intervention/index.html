@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- CASCLAA – Zones d’intervention – index.html v1.0 – 18/12/2026 -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zones d’intervention – CASCLAA</title>
+<meta name="description" content="Carte interactive des quartiers et des rues d’Angers concernés par la campagne de capture, de stérilisation et d’identification des chats libres.">
+<link rel="canonical" href="https://www.casclaa.fr/Zones_intervention/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Zones d’intervention – CASCLAA">
+<meta property="og:url" content="https://www.casclaa.fr/Zones_intervention/">
+<link rel="icon" href="../Images/Icon/favicon.ico" sizes="48x48">
+<link rel="icon" href="../Images/Icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../Images/Icon/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="zones.css"></head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><img src="../Images/Logo/logo_casclaa.jpg" alt="">CASCLAA</a>
+    <input type="checkbox" id="menu" aria-label="Menu">
+    <label class="burger" for="menu">Menu</label>
+    <nav aria-label="Navigation principale">
+      <a href="../index.html#association">Faisons connaissance</a>
+      <a href="../index.html#actions">Nos actions</a>
+      <a href="../index.html#savoir">Le saviez-vous ?</a>
+      <a class="btn tel" href="tel:+33761541759">Appeler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero small"><div class="wrap"><div><p class="kicker">CASCLAA</p><h1>Nos zones d’intervention</h1>
+<p>Les quartiers et les rues d’Angers concernés par les campagnes de capture, d’identification et de stérilisation.</p></div></div></div>
+<section><div class="wrap">
+  <p class="lead">Arrêté municipal AR-2026-5 du 9 janvier 2026 : plusieurs campagnes de capture sont organisées sur le territoire d’Angers, <strong>du 19 janvier au 31 décembre 2026</strong>, dans les quartiers et sur les lieux ci-dessous. Le CASCLAA est chargé de la capture, et les Vétos d’Anjou des interventions vétérinaires.</p>
+  <p class="note">Cet arrêté ne concerne que la ville d’Angers : les interventions à Soulaire-et-Bourg n’y figurent pas. La carte est tracée à partir des données d’OpenStreetMap et peut ne pas retrouver toutes les rues ; celles qui manquent sont listées sous la carte.</p>
+  <p id="zstatus" role="status">Chargement des rues…</p>
+  <div class="zlayout"><div class="zlist" id="zlegend" aria-label="Quartiers"></div><div id="carte" role="region" aria-label="Carte interactive des rues concernées"></div></div>
+  <p id="zmissing" class="note"></p>
+  <h2 style="margin-top:3rem;font-size:1.6rem">Liste des rues par quartier (132 rues)</h2>
+  <div class="liste"><details><summary>Doutre – Saint Jacques Nazareth</summary><ul><li>boulevard Daviers</li><li>boulevard Albert Camus</li><li>rue de la Meignanne</li><li>rue de Nazareth</li><li>boulevard Yolande d'Aragon</li><li>boulevard Henri Arnauld</li><li>boulevard Gaston Dumesnil</li><li>boulevard du Bon Pasteur</li><li>rue de la Bruyère</li><li>rue de Chauviré</li><li>rue Saint Jacques</li><li>avenue René Gasnier</li></ul></details><details><summary>Centre-ville</summary><ul><li>place Imbach</li><li>place Molière</li><li>montée Saint Maurice</li><li>rue Louis Gain</li><li>boulevard Carnot</li><li>rue Savary</li><li>place Olivier Giran</li><li>boulevard Saint Michel</li></ul></details><details><summary>Hauts de Saint Aubin</summary><ul><li>rue des Hauts de Saint Aubin</li><li>place de la Fraternité</li><li>route d'Epinard</li><li>rue des Petites et Grandes Pannes</li><li>rue Amsler</li><li>rue Haute de Reculée</li><li>promenade Haute de Reculée</li><li>boulevard Jean Moulin</li><li>rue de la Charnasserie</li><li>rue des Capucins</li><li>boulevard Jean Sauvage</li><li>rue du Margat</li><li>rue Raoul Ponchon</li><li>boulevard Elizabeth Boselli</li><li>rue des frères Wright</li><li>rue du Général Lizé</li></ul></details><details><summary>Deux Croix Banchais</summary><ul><li>boulevard des Deux Croix</li><li>rue Haute des Banchais</li><li>avenue Pasteur</li><li>rue des Gats</li><li>rue des Banchais</li><li>rue Larevellière</li><li>rue Gaston Birgé</li></ul></details><details><summary>Monplaisir</summary><ul><li>boulevard de Monplaisir</li><li>boulevard du Doyenné</li><li>allée du Vercors</li><li>rue de Nozay</li><li>rue Tremolières</li><li>boulevard Henri Dunant</li><li>avenue Victor Châtenay</li><li>rue du Petit Chaumineau</li><li>boulevard Galliéni</li><li>boulevard Lyautey</li><li>boulevard Allonneau</li><li>square de Champagne</li><li>rue de Champagne</li><li>square de Bourgogne</li><li>rue de Bourgogne</li><li>rue de Savoie</li><li>rue Horace Vernet</li><li>rue Osnabruck</li><li>rue Gabriel Baron</li><li>rue de l'Hôtellerie</li><li>rue Levavasseur</li><li>rue du Petit Verger</li><li>rue d'Artois</li><li>rue de Flandres</li><li>rue d'Auvergne</li></ul></details><details><summary>Roseraie</summary><ul><li>boulevard Bédier</li><li>square des Anciennes Provinces</li><li>rue François Mauriac</li><li>rue Léon Blum</li><li>avenue Jean XXIII</li><li>square Winston Churchill</li><li>avenue Winston Churchill</li><li>rue du Maréchal Juin</li><li>square Georges Guynemer</li><li>rue Georges Guynemer</li><li>boulevard d'Arbrissel</li><li>avenue Maurice Tardat</li><li>rue Adrien Recouvreur</li><li>rue Gagarine</li><li>rue du Docteur Guichard</li><li>rue Martin Luther King</li></ul></details><details><summary>Lac de Maine</summary><ul><li>rue du Petit et Grand Launay</li><li>chemin de Mollières</li><li>avenue du Lac de Maine</li><li>rue de la Chambre aux Deniers</li><li>rue du Vallon</li><li>rue de Wigan</li><li>rue Colette</li><li>rue Henri Enguehard</li><li>square Guillaume Cerizay</li><li>allée Guillaume Cerizay</li><li>allée du Grand Servial</li><li>rue Michel Seurat</li></ul></details><details><summary>Justices – Madeleine – Saint Léonard</summary><ul><li>rue de la Madeleine</li><li>rue Saint Léonard</li><li>route de la Pyramide</li><li>place des Justices</li><li>rue des Ponts de Cé</li><li>rue Volney</li><li>rue Saumuroise</li><li>rue des Longs Boyaux</li><li>rue Maître Ecole</li><li>rue Villesicard</li><li>boulevard Albert Blanchoin</li><li>boulevard de la Liberté</li><li>rue Gabriel Lecombre</li><li>rue des Roseraies</li><li>square des Mortiers</li><li>rue Edith Piaf</li><li>avenue Montaigne</li><li>chemin du Cormier</li><li>rue Gaby Morlay</li><li>rue du Grand Montrejeau</li></ul></details><details><summary>Lafayette</summary><ul><li>rue Eblé</li><li>boulevard de Strasbourg</li><li>rue Dupetit Thouars</li><li>rue de Létanduère</li><li>rue de Frémur</li><li>avenue de Chanzy</li><li>place Lafayette</li><li>rue du Pin</li><li>rue du Docteur Guichard</li></ul></details><details><summary>Saint Serge – Ney – Chalouère</summary><ul><li>square Pompidou</li><li>allée Pompidou</li><li>rue du Pré Pigeon</li><li>rue du Lutin</li><li>rue Florent Cornilleau</li><li>rue de la Chalouère</li><li>avenue Jean Joxé</li><li>avenue du Maine</li></ul></details></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>CASCLAA</h3><p>Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération</p><p class="ids">Association loi 1901 · RNA W491013574 · SIREN 794 120 766</p></div>
+      <div><h3>Le site</h3><ul>
+        <li><a href="../index.html#association">Faisons connaissance</a></li>
+        <li><a href="../index.html#actions">Nos actions</a></li>
+        <li><a href="../Zones_intervention/">Zones d’intervention</a></li>
+        <li><a href="../Benevole/">Devenir bénévole</a></li>
+        <li><a href="../index.html#don">Faire un don</a></li>
+        <li><a href="../index.html#contact">Contact</a></li></ul></div>
+      <div><h3>Informations</h3><details id="mentions"><summary>Mentions légales</summary>
+        <p><strong>Éditeur :</strong> CASCLAA, promenade de la Baumette, 49000 Angers. SIRET du siège : 794 120 766 00033.</p>
+        <p><strong>Responsable de la publication :</strong> Catherine RUSSO, présidente.</p>
+        <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Ce site ne dépose pas de cookies de suivi. Les informations saisies dans les formulaires (don, signalement, candidature de bénévole) sont transmises par mail à l’association via le service FormSubmit et servent uniquement à traiter votre demande.</p></details></div>
+    </div>
+    <div class="fr">
+      <svg width="33" height="22" viewBox="0 0 3 2" role="img" aria-label="Drapeau français"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+      <span>Association française · © 2026 CASCLAA</span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="zones.js"></script>
+</body>
+</html>

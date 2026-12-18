@@ -1,0 +1,64 @@
+/* CASCLAA – formulaires. Adresse qui reçoit les mails : à modifier ICI seulement (tous les formulaires). */
+var FORM_DEST='maxime.russo49@gmail.com';
+(function(){
+  if(location.hash==='#mentions'){var m=document.getElementById('mentions');if(m)m.open=true;}
+  var REQ='* Ce champ doit être complété', RE_MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.querySelectorAll('form.js-form').forEach(function(form){
+    var attempted=false, touched=new Set();
+    var boxes=[].slice.call(form.querySelectorAll('.field[data-req]'));
+    var st=form.querySelector('.status');
+    function kind(b){return b.dataset.kind||'text';}
+    function val(b){
+      var k=kind(b);
+      if(k==='radio'||k==='checks'||k==='consent'||k==='adult'){var c=b.querySelector('input:checked');return c?c.value:'';}
+      var el=b.querySelector('input,textarea,select');return el?el.value.trim():'';
+    }
+    function msg(b){
+      var v=val(b),k=kind(b);
+      if(!v) return REQ;
+      if(k==='email'&&!RE_MAIL.test(v)) return '* Adresse mail non valide (exemple : nom@domaine.fr)';
+      if(k==='amount'&&!(/^\d+$/.test(v)&&parseInt(v,10)>=1)) return REQ;
+      if(k==='adult'&&v==='Non') return '* Les mineurs ne peuvent pas candidater seuls : un parent ou représentant légal doit nous contacter.';
+      return '';
+    }
+    function check(b){var m=msg(b),e=b.querySelector('.err');b.classList.toggle('invalid',!!m);e.textContent=m;e.hidden=!m;return !m;}
+    function clear(){attempted=false;touched.clear();boxes.forEach(function(b){b.classList.remove('invalid');b.querySelector('.err').hidden=true;});}
+    boxes.forEach(function(b){
+      var k=kind(b), grouped=/^(radio|checks|consent|adult)$/.test(k);
+      if(!grouped) b.addEventListener('focusout',function(){touched.add(b);check(b);});
+      var live=function(){if(attempted||touched.has(b))check(b);};
+      b.addEventListener('input',live);
+      b.addEventListener('change',function(){if(grouped)touched.add(b);live();});
+    });
+    form.querySelectorAll('.amount').forEach(function(a){
+      var i=a.querySelector('input');
+      var fire=function(){i.dispatchEvent(new Event('input',{bubbles:true}));};
+      i.addEventListener('input',function(){var c=i.value.replace(/\D/g,'');if(c!==i.value)i.value=c;});
+      function step(d){i.value=Math.max(1,(parseInt(i.value||'0',10)||0)+d);fire();}
+      a.querySelectorAll('.spin button').forEach(function(bt){bt.addEventListener('click',function(){step(parseInt(bt.dataset.step,10));});});
+      i.addEventListener('keydown',function(e){if(e.key==='ArrowUp'){e.preventDefault();step(1);}if(e.key==='ArrowDown'){e.preventDefault();step(-1);}});
+      if(i.dataset.prefill){var q=new URLSearchParams(location.search).get(i.dataset.prefill);if(/^\d{1,6}$/.test(q||'')&&+q>=1)i.value=q;}
+    });
+    form.addEventListener('reset',function(){clear();if(st){st.textContent='';st.className='status';}});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();attempted=true;st.className='status';st.textContent='';
+      var first=null;boxes.forEach(function(b){if(!check(b)&&!first)first=b;});
+      if(first){var f=first.querySelector('input,textarea,select');if(f)f.focus();return;}
+      var btn=form.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Envoi en cours…';
+      var data={_subject:form.dataset.subject,_template:'table',_honey:(form.elements._honey||{}).value||''};
+      [].forEach.call(form.elements,function(el){
+        if(!el.name||el.name.charAt(0)==='_'||el.type==='submit'||el.type==='button'||el.type==='reset')return;
+        if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+        var v=(el.value||'').trim();if(!v)return;
+        data[el.name]=data[el.name]?data[el.name]+', '+v:v;
+      });
+      fetch('https://formsubmit.co/ajax/'+FORM_DEST,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(x){}
+          if(!r.ok||(j&&String(j.success)==='false'))throw new Error('HTTP '+r.status+' – '+((j&&j.message)||t.slice(0,200)||'réponse vide'));return j;});})
+        .then(function(){st.className='status ok';st.textContent=form.dataset.success;form.reset();st.textContent=form.dataset.success;st.className='status ok';st.scrollIntoView({block:'center'});})
+        .catch(function(er){console.error(er);st.className='status ko';st.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.';
+          var d=document.createElement('small');d.style.display='block';d.style.fontWeight='400';d.textContent='Détail technique : '+(er&&er.message?er.message:er);st.appendChild(d);})
+        .finally(function(){btn.disabled=false;btn.textContent=old;});
+    });
+  });
+})();

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- CASCLAA – Simulateur fiscal des dons – index.html v1.0 – 18/12/2026 -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur de réduction d’impôt – CASCLAA</title>
+<meta name="description" content="Simulez la réduction d’impôt de 66 % sur votre don à l’association CASCLAA : coût réel, plafond de 20 % et case 7UF.">
+<link rel="canonical" href="https://www.casclaa.fr/Dons/Simulateur_fiscal_dons/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Simulateur de réduction d’impôt – CASCLAA">
+<meta property="og:url" content="https://www.casclaa.fr/Dons/Simulateur_fiscal_dons/">
+<link rel="icon" href="../../Images/Icon/favicon.ico" sizes="48x48">
+<link rel="icon" href="../../Images/Icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../Images/Icon/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="simulateur.css"></head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html"><img src="../../Images/Logo/logo_casclaa.jpg" alt="">CASCLAA</a>
+    <input type="checkbox" id="menu" aria-label="Menu">
+    <label class="burger" for="menu">Menu</label>
+    <nav aria-label="Navigation principale">
+      <a href="../../index.html#association">Faisons connaissance</a>
+      <a href="../../index.html#actions">Nos actions</a>
+      <a href="../../index.html#savoir">Le saviez-vous ?</a>
+      <a class="btn tel" href="tel:+33761541759">Appeler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero small"><div class="wrap"><div><p class="kicker">CASCLAA</p><h1>Simuler la réduction d’impôt de votre don</h1>
+<p>Un don à une association reconnue d’intérêt général ouvre droit à une réduction d’impôt de 66 %, dans la limite de 20 % de votre revenu imposable.</p></div></div></div>
+<section><div class="wrap sim">
+  <div class="step"><h3><span class="num">1</span>Votre don</h3><p class="sub">Choisissez un montant ou saisissez le vôtre.</p>
+    <div class="presets" role="group" aria-label="Montants rapides"><button type="button" data-v="10">10 €</button><button type="button" data-v="20">20 €</button><button type="button" data-v="50">50 €</button><button type="button" data-v="75">75 €</button><button type="button" data-v="100">100 €</button></div>
+    <div class="free"><label for="don"><b>Autre montant</b></label>
+      <div class="amount"><input id="don" type="text" inputmode="numeric" maxlength="6" value="100"><span class="eur">€</span><span class="spin"><button type="button" data-step="1" aria-label="Augmenter de 1 euro">▲</button><button type="button" data-step="-1" aria-label="Diminuer de 1 euro">▼</button></span></div></div>
+    <div class="range"><input id="slider" type="range" min="10" max="1000" step="10" value="100" aria-label="Montant du don"><span class="t" style="left:0%">10 €</span><span class="t" style="left:24.24%">250 €</span><span class="t" style="left:49.49%">500 €</span><span class="t end" style="left:100%">1 000 € +</span></div>
+  </div>
+  <div class="step"><h3><span class="num">2</span>Votre situation fiscale</h3><p class="sub">Ces informations restent dans votre navigateur et ne sont pas envoyées.</p>
+    <div class="fld"><label for="revenu"><b>Revenu net imposable annuel (€)</b></label><input id="revenu" type="number" min="0" step="100" value="25200">
+      <p class="note">Plafond annuel : 20 % de ce revenu, soit <b id="hint-plaf">5 040 €</b>. L’excédent est reporté sur les 5 années suivantes.</p></div>
+    <label class="opt" style="margin-top:1rem"><input id="toggle" type="checkbox"><span>Je paie peu ou pas d’impôts<small>La réduction ne peut pas dépasser l’impôt dû</small></span></label>
+    <div class="box" id="box"><label for="impot"><b>Impôt sur le revenu avant réduction (€)</b></label><div class="fld"><input id="impot" type="number" min="0" step="10" value="500"></div></div>
+  </div>
+  <div class="result" aria-live="polite">
+    <h2>Coût réel de votre don</h2>
+    <div class="cost" id="cout">34,00 €</div>
+    <p class="sub">Pour un don de <b id="don-aff">100,00 €</b>, avec une réduction d’impôt de <b id="red">66,00 €</b>.</p>
+    <div class="split"><span class="a" id="a">66 %</span><span class="b" id="b">34 %</span></div>
+    <div class="legend"><span>Pris en charge par l’impôt</span><span>Reste à votre charge</span></div>
+    <p style="margin:1.2rem 0 0">Plafond de 20 % utilisé : <b id="gtxt"></b></p>
+    <div class="gauge"><div id="g"></div></div>
+    <p class="note" style="color:#e4eaf2" id="gsub"></p><p class="note" style="color:#FFC48F" id="perdu"></p>
+  </div>
+  <div class="memo"><span>Case <b>7UF</b> de votre déclaration à reporter :</span><b id="case">100 €</b><button class="btn line" type="button" id="copy">Copier le mémo</button></div>
+  <p class="note">Estimation indicative, qui ne remplace pas le calcul de l’administration fiscale. Le reçu fiscal (Cerfa n° 11580) doit être conservé en cas de contrôle.</p>
+  <div class="cta"><a class="btn" id="lien-demande" href="../Demande_de_dons/">Faire une demande de don avec ce montant <span id="lien-txt"></span></a><button class="btn line" type="button" id="reset">Réinitialiser</button><a class="btn line" href="../../index.html#don">Retour</a></div>
+  <h3 style="margin-top:2.5rem">Sources officielles</h3><ul class="list src"><li><a href="https://www.economie.gouv.fr/particuliers/gerer-mon-argent/beneficier-daides-et-de-reductions-dimpots/dons-aux-associations-quelle-reduction-dimpot-avez-vous-droit" rel="noopener">Dons aux associations : quelle réduction d’impôt ?</a> <span class="note">(economie.gouv.fr)</span></li><li><a href="https://www.impots.gouv.fr/particulier/questions/jai-fait-des-dons-une-association-que-puis-je-deduire" rel="noopener">Dons à une association : que puis-je déduire ?</a> <span class="note">(impots.gouv.fr)</span></li><li><a href="https://www.service-public.fr/particuliers/vosdroits/F426" rel="noopener">Réduction d’impôt pour dons aux associations</a> <span class="note">(service-public.fr)</span></li><li><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048844340" rel="noopener">Article 200 du Code général des impôts</a> <span class="note">(Légifrance)</span></li></ul>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>CASCLAA</h3><p>Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération</p><p class="ids">Association loi 1901 · RNA W491013574 · SIREN 794 120 766</p></div>
+      <div><h3>Le site</h3><ul>
+        <li><a href="../../index.html#association">Faisons connaissance</a></li>
+        <li><a href="../../index.html#actions">Nos actions</a></li>
+        <li><a href="../../Zones_intervention/">Zones d’intervention</a></li>
+        <li><a href="../../Benevole/">Devenir bénévole</a></li>
+        <li><a href="../../index.html#don">Faire un don</a></li>
+        <li><a href="../../index.html#contact">Contact</a></li></ul></div>
+      <div><h3>Informations</h3><details id="mentions"><summary>Mentions légales</summary>
+        <p><strong>Éditeur :</strong> CASCLAA, promenade de la Baumette, 49000 Angers. SIRET du siège : 794 120 766 00033.</p>
+        <p><strong>Responsable de la publication :</strong> Catherine RUSSO, présidente.</p>
+        <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Ce site ne dépose pas de cookies de suivi. Les informations saisies dans les formulaires (don, signalement, candidature de bénévole) sont transmises par mail à l’association via le service FormSubmit et servent uniquement à traiter votre demande.</p></details></div>
+    </div>
+    <div class="fr">
+      <svg width="33" height="22" viewBox="0 0 3 2" role="img" aria-label="Drapeau français"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+      <span>Association française · © 2026 CASCLAA</span>
+    </div>
+  </div>
+</footer>
+<script src="simulateur.js"></script>
+</body>
+</html>
