@@ -7,3 +7,4 @@
 #zstatus{margin:.8rem 0 0;font-weight:600}
 .liste details{margin-bottom:.6rem}.liste ul{columns:2;margin:.6rem 0 0;padding-left:1.2rem}
 @media(max-width:800px){.zlayout{grid-template-columns:1fr}.zlist{max-height:none}.liste ul{columns:1}#carte{height:60vh}}
+.leaflet-container{font-family:var(--f-body)}

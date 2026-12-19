@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CASCLAA – Accueil – index.html v2.0 – 18/12/2026 -->
+<!-- CASCLAA – Accueil – index.html v2.3 – 19/12/2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -14,6 +14,8 @@
 <link rel="icon" href="Images/Icon/favicon.ico" sizes="48x48">
 <link rel="icon" href="Images/Icon/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="Images/Icon/apple-touch-icon.png">
+<link rel="preload" href="Fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -29,9 +31,9 @@
     <input type="checkbox" id="menu" aria-label="Menu">
     <label class="burger" for="menu">Menu</label>
     <nav aria-label="Navigation principale">
-      <a href="#association">Faisons connaissance</a>
+      <a href="#association">Qui sommes-nous ?</a>
       <a href="#actions">Nos actions</a>
-      <a href="#savoir">Le saviez-vous ?</a>
+      <a href="#savoir">Le saviez-vous ?</a>
       <a class="btn tel" href="tel:+33761541759">Appeler</a>
     </nav>
   </div>
@@ -63,15 +65,24 @@
   <div class="wrap">
     <div class="two">
       <div>
+        <span class="pill">Reconnue d’intérêt général · Loi 1901</span>
         <h2>Faisons connaissance</h2>
         <p class="lead">Le CASCLAA est une association loi 1901 <strong>reconnue d’intérêt général</strong>, qui donne aux chats errants le statut de <strong>chats libres</strong>, en les faisant <strong>stériliser</strong> puis <strong>identifier</strong> afin de limiter leur prolifération.</p>
-        <p>Les chats libres sont reconnaissables à un sigle tatoué dans l’oreille : <strong>VA</strong> pour la ville d’Angers, <strong>SB</strong> pour Soulaire-et-Bourg.</p>
+        <div class="keybox">
+          <div class="tags" aria-hidden="true"><span>VA</span><span>SB</span></div>
+          <p><strong>Comment les reconnaître ?</strong><br>Les chats libres portent un sigle tatoué dans l’oreille : <strong>VA</strong> pour la ville d’Angers, <strong>SB</strong> pour Soulaire-et-Bourg.</p>
+        </div>
       </div>
       <img src="Images/Photos/image_04.jpg" alt="Chat libre" loading="lazy">
     </div>
-    <div class="story">
-      <p>En créant notre association nous avons voulu apporter une solution : <strong>stériliser</strong> ces chats abandonnés ou perdus afin d’éviter leur prolifération et stabiliser ces populations sur le long terme.</p>
-      <p><img class="float" src="Images/Photos/image_03.jpg" alt="Chat roux debout sur un chemin" loading="lazy">Nous avons engagé notre première action en mai 2013 dans le cadre d’une convention avec la ville d’Angers. Nous capturons les chats suivant arrêté municipal, les faisons stériliser et identifier par un vétérinaire partenaire à la cause, puis les relâchons sur le site de capture. Les chats sont suivis par notre association en lien avec leurs nourrisseurs / protecteurs.</p>
+    <div class="two rev">
+      <img src="Images/Photos/image_03.jpg" alt="Chat roux debout sur un chemin" loading="lazy">
+      <div>
+        <span class="pill soft">Depuis 2013</span>
+        <h2>Notre histoire</h2>
+        <p>En créant notre association nous avons voulu apporter une solution : <strong>stériliser</strong> ces chats abandonnés ou perdus afin d’éviter leur prolifération et stabiliser ces populations sur le long terme.</p>
+        <p>Nous avons engagé notre première action en <strong>mai 2013</strong> dans le cadre d’une convention avec la ville d’Angers. Nous capturons les chats suivant arrêté municipal, les faisons stériliser et identifier par un vétérinaire partenaire à la cause, puis les relâchons sur le site de capture. Les chats sont suivis par notre association en lien avec leurs nourrisseurs / protecteurs.</p>
+      </div>
     </div>
     <h3 style="margin-top:2.5rem">Documents à télécharger</h3>
     <div class="docs">
@@ -93,22 +104,27 @@
       <div class="card"><h3>Le chat libre en ville</h3><p>Nous sensibilisons les habitants au rôle du chat libre, pour que son intégration en milieu urbain soit valorisée.</p></div>
       <div class="card"><h3>Adopter un chat libre</h3><p>Si vous souhaitez adopter l’un de ces chats, <a href="#contact">contactez-nous</a> par téléphone ou par mail.</p></div>
     </div>
-    <h3 style="margin-top:2.5rem">Comment intervenons-nous ?</h3>
+  </div>
+</section>
+
+<section id="intervention">
+  <div class="wrap">
+    <h2>Comment intervenons-nous ?</h2>
     <p class="lead">Le CASCLAA intervient dans les secteurs, en accord avec les municipalités et selon les dates des arrêtés municipaux. Les chats sont capturés pour être identifiés et stérilisés, puis relâchés sur leur site de capture.</p>
-    <div class="actions-row"><a class="btn line" href="Zones_intervention/">Voir la carte des secteurs</a><a class="btn line" href="#signaler">Signaler une colonie</a></div>
-    <h3 style="margin-top:2.5rem">Un parcours de prise en charge responsable</h3>
+    <div class="actions-row"><a class="btn line" href="Zones_intervention/">Voir la carte des secteurs</a><a class="btn" href="#signaler">Signaler des chats errants</a></div>
+    <h3 class="sub">Un parcours de prise en charge responsable</h3>
     <p>Nous intervenons de manière coordonnée pour protéger durablement les chats libres et respecter leur lieu de vie. Ce parcours s’inscrit dans le cadre de la subvention faite par la mairie.</p>
-    <ol>
-      <li>Nous repérons la colonie et évaluons sa situation.</li>
-      <li>Nous organisons la capture dans des conditions adaptées.</li>
-      <li>Nous faisons procéder à la stérilisation.</li>
-      <li>Nous assurons l’identification et les soins vétérinaires nécessaires.</li>
-      <li>Nous prévoyons une convalescence lorsque la situation le demande.</li>
-      <li>Nous ramenons les chats sur leur lieu de vie, puis nous suivons la colonie.</li>
+    <ol class="steps6">
+      <li><b>Repérage</b><span>Nous repérons la colonie et évaluons sa situation.</span></li>
+      <li><b>Capture</b><span>Nous organisons la capture dans des conditions adaptées.</span></li>
+      <li><b>Stérilisation</b><span>Nous faisons procéder à la stérilisation.</span></li>
+      <li><b>Identification et soins</b><span>Nous assurons l’identification et les soins vétérinaires nécessaires.</span></li>
+      <li><b>Convalescence</b><span>Nous prévoyons une convalescence lorsque la situation le demande.</span></li>
+      <li><b>Retour et suivi</b><span>Nous ramenons les chats sur leur lieu de vie, puis nous suivons la colonie.</span></li>
     </ol>
-    <p>Chaque étape compte : nous agissons avec attention, responsabilité et coordination pour offrir une prise en charge cohérente à chaque colonie.</p>
-    <h3 style="margin-top:2rem">Nos partenaires</h3>
-    <ul class="list"><li>Les municipalités</li><li>Les Vétos d’Anjou</li><li>Les cliniques vétérinaires, sous convention</li><li>Les nourrisseurs</li><li>Les habitants investis dans nos actions</li></ul>
+    <p class="note">Chaque étape compte : nous agissons avec attention, responsabilité et coordination pour offrir une prise en charge cohérente à chaque colonie.</p>
+    <h3 class="sub">Nos partenaires</h3>
+    <ul class="chips"><li>Les municipalités</li><li>Les Vétos d’Anjou</li><li>Les cliniques vétérinaires, sous convention</li><li>Les nourrisseurs</li><li>Les habitants investis dans nos actions</li></ul>
   </div>
 </section>
 
@@ -124,14 +140,14 @@
 <section id="savoir" class="sand">
   <div class="wrap two">
     <div>
-      <h2>Le saviez-vous ?</h2>
+      <h2>Le saviez-vous ?</h2>
       <p class="lead">Depuis le 1er janvier 2012, l’identification des chats est <strong>obligatoire</strong>, par puce électronique ou tatouage. C’est une protection en cas de perte ou de fugue, pour retrouver son chat plus vite.</p>
       <h3>Faire stériliser ses chats domestiques</h3>
       <ul class="list"><li>évite les portées de chatons non désirés ;</li><li>régule durablement la population féline ;</li><li>protège la petite faune sauvage.</li></ul>
     </div>
     <figure style="margin:0">
       <img src="Images/Illustration/couple_chats_icad.jpg" alt="Illustration : un couple de chats peut donner 12 chats la première année, 144 la deuxième, 1 728 la troisième et 20 736 la quatrième" loading="lazy">
-      <figcaption class="note">En théorie, un couple de chats non stérilisés peut donner 20 736 chats en quatre ans. Source : I-CAD.</figcaption>
+      <figcaption class="note">En théorie, un couple de chats non stérilisés peut donner 20&nbsp;736 chats en quatre ans. Source : I-CAD.</figcaption>
     </figure>
   </div>
 </section>
@@ -139,7 +155,7 @@
 <section id="signaler">
   <div class="wrap">
     <h2>Signaler une colonie de chats errants sur la voie publique</h2>
-    <p class="lead">Nous intervenons à Angers et Soulaire-et-Bourg, sans prise en charge automatique. Horaires de réponse : <span class="todo">[à compléter]</span>.</p>
+    <p class="lead">Nous intervenons à Angers et Soulaire-et-Bourg, sans prise en charge automatique.</p>
     <p>Pour toute urgence vétérinaire ou danger immédiat, nous vous invitons à contacter les services compétents.</p>
     <form class="form js-form" id="colonie-form" data-subject="Signalement de colonie – casclaa.fr" data-success="Votre signalement a bien été transmis. Nous reviendrons vers vous." novalidate>
       <p class="note full" style="margin:0">Les champs marqués d’un * sont obligatoires.</p>
@@ -208,7 +224,7 @@
     <div class="cols">
       <div><h3>CASCLAA</h3><p>Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération</p><p class="ids">Association loi 1901 · RNA W491013574 · SIREN 794 120 766</p></div>
       <div><h3>Le site</h3><ul>
-        <li><a href="#association">Faisons connaissance</a></li>
+        <li><a href="#association">Qui sommes-nous ?</a></li>
         <li><a href="#actions">Nos actions</a></li>
         <li><a href="Zones_intervention/">Zones d’intervention</a></li>
         <li><a href="Benevole/">Devenir bénévole</a></li>

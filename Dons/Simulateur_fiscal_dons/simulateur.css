@@ -16,7 +16,7 @@
 .sim .box.show{display:block}
 .result{background:var(--navy);color:#f1f5f7;border-radius:var(--r);padding:2rem;margin:1.2rem 0}
 .result h2{color:#fff;font-size:1.4rem}
-.result .cost{font:700 3.2rem Georgia,serif;color:#FFC48F;line-height:1.1}
+.result .cost{font:700 3.2rem var(--f-head);color:#FFC48F;line-height:1.1}
 .result .sub{margin:.2rem 0 1.2rem}
 .split{display:flex;height:34px;border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.2);font-size:.85rem;font-weight:700}
 .split span{display:grid;place-items:center;white-space:nowrap;overflow:hidden;transition:width .3s}
@@ -25,7 +25,7 @@
 .gauge{height:12px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin:.4rem 0}
 .gauge div{height:100%;background:#FFC48F;transition:width .3s}
 .memo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:#fff;border-radius:var(--r);padding:1rem 1.2rem;border-left:6px solid var(--orange)}
-.memo b{font:700 1.6rem Georgia,serif;color:var(--head)}
+.memo b{font:700 1.6rem var(--f-head);color:var(--head)}
 .cond{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
 .src li{margin-bottom:.4rem}
 .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
