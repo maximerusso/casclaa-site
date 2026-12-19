@@ -1,4 +1,4 @@
-/* Simulateur de don – styles propres à cette page (le reste vient de ../../style.css) */
+/* CASCLAA – simulateur.css v1.1 – 19/12/2026 – Simulateur de don – styles propres à cette page (le reste vient de ../../style.css) */
 .sim{max-width:860px;margin:0 auto}
 .presets{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0}
 .presets button{font:inherit;font-weight:700;padding:.7rem .2rem;border:2px solid #c9bfae;background:#fff;color:var(--head);border-radius:var(--r);cursor:pointer}

@@ -1,4 +1,4 @@
-/* CASCLAA – formulaires. Adresse qui reçoit les mails : à modifier ICI seulement (tous les formulaires). */
+/* CASCLAA – formulaires.js v1.0 – 19/12/2026 – formulaires. Adresse qui reçoit les mails : à modifier ICI seulement (tous les formulaires). */
 var FORM_DEST='maxime.russo49@gmail.com';
 (function(){
   if(location.hash==='#mentions'){var m=document.getElementById('mentions');if(m)m.open=true;}

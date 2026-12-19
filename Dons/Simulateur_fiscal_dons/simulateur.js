@@ -1,4 +1,4 @@
-/* Simulateur de réduction d'impôt – dons à CASCLAA (66 %, article 200 du CGI). Estimation indicative. */
+/* CASCLAA – simulateur.js v1.0 – 19/12/2026 – Simulateur de réduction d'impôt – dons à CASCLAA (66 %, article 200 du CGI). Estimation indicative. */
 (function(){
   var $=function(i){return document.getElementById(i);};
   var fmt=function(v,d){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(v||0);};
