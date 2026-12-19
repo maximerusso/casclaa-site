@@ -1,5 +1,7 @@
-/* CASCLAA – formulaires.js v1.0 – 19/12/2026 – formulaires. Adresse qui reçoit les mails : à modifier ICI seulement (tous les formulaires). */
-var FORM_DEST='maxime.russo49@gmail.com';
+/* CASCLAA – formulaires.js v1.1 – 19/12/2026 – formulaires, envoyés par mail via Web3Forms (web3forms.com).
+   Clé d'accès Web3Forms : à modifier ICI seulement (tous les formulaires). Les mails arrivent à l'adresse liée à cette clé.
+   Cette clé peut être publique : elle permet seulement d'envoyer des messages vers cette adresse. */
+var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
 (function(){
   if(location.hash==='#mentions'){var m=document.getElementById('mentions');if(m)m.open=true;}
   var REQ='* Ce champ doit être complété', RE_MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,18 +47,23 @@ var FORM_DEST='maxime.russo49@gmail.com';
       var first=null;boxes.forEach(function(b){if(!check(b)&&!first)first=b;});
       if(first){var f=first.querySelector('input,textarea,select');if(f)f.focus();return;}
       var btn=form.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Envoi en cours…';
-      var data={_subject:form.dataset.subject,_template:'table',_honey:(form.elements._honey||{}).value||''};
+      var data={access_key:WEB3FORMS_KEY,subject:form.dataset.subject,from_name:'Site casclaa.fr',botcheck:!!((form.elements._honey||{}).value)};
       [].forEach.call(form.elements,function(el){
         if(!el.name||el.name.charAt(0)==='_'||el.type==='submit'||el.type==='button'||el.type==='reset')return;
         if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
         var v=(el.value||'').trim();if(!v)return;
         data[el.name]=data[el.name]?data[el.name]+', '+v:v;
       });
-      fetch('https://formsubmit.co/ajax/'+FORM_DEST,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      if(data.email)data.replyto=data.email;
+      /* Si l'envoi dure, on rassure le visiteur ; au-delà de 60 s, on propose le mail direct. */
+      var slow1=setTimeout(function(){st.className='status';st.textContent='L’envoi prend plus de temps que prévu, merci de ne pas fermer la page…';},10000);
+      var slow2=setTimeout(function(){st.innerHTML='L’envoi est toujours en cours. Si rien ne se passe, écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.';},60000);
+      var stopSlow=function(){clearTimeout(slow1);clearTimeout(slow2);};
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(x){}
-          if(!r.ok||(j&&String(j.success)==='false'))throw new Error('HTTP '+r.status+' – '+((j&&j.message)||t.slice(0,200)||'réponse vide'));return j;});})
-        .then(function(){st.className='status ok';st.textContent=form.dataset.success;form.reset();st.textContent=form.dataset.success;st.className='status ok';st.scrollIntoView({block:'center'});})
-        .catch(function(er){console.error(er);st.className='status ko';st.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.';
+          if(!r.ok||!j||j.success!==true)throw new Error('HTTP '+r.status+' – '+((j&&j.message)||t.slice(0,200)||'réponse vide'));return j;});})
+        .then(function(){stopSlow();st.className='status ok';st.textContent=form.dataset.success;form.reset();st.textContent=form.dataset.success;st.className='status ok';st.scrollIntoView({block:'center'});})
+        .catch(function(er){stopSlow();console.error(er);st.className='status ko';st.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.';
           var d=document.createElement('small');d.style.display='block';d.style.fontWeight='400';d.textContent='Détail technique : '+(er&&er.message?er.message:er);st.appendChild(d);})
         .finally(function(){btn.disabled=false;btn.textContent=old;});
     });
