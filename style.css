@@ -1,4 +1,4 @@
-/* CASCLAA – style.css v2.4 – 20/12/2026 – couleurs modifiables ici. */
+/* CASCLAA – style.css v2.5 – 20/12/2026 – couleurs modifiables ici. */
 /* Polices du site, hébergées dans /Fonts (licence SIL OFL) : aucune police de l'ordinateur du visiteur n'est utilisée. */
 @font-face{font-family:"Fraunces";src:url("Fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 @font-face{font-family:"Inter";src:url("Fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
@@ -172,7 +172,7 @@ button,input,select,textarea,optgroup{font-family:inherit}
 .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem 1.05rem;font-weight:600;font-size:.95rem;color:var(--head)}
 @media(max-width:1000px){.steps6{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.steps6{grid-template-columns:1fr}}
-#comprendre{border-top:1px solid var(--line)}
+
 /* v2.4 – formulaires au style du simulateur de dons */
 .form{border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px -20px rgba(29,42,49,.45)}
 .step{border-radius:16px;box-shadow:0 8px 24px -20px rgba(29,42,49,.45)}
@@ -219,3 +219,27 @@ button,input,select,textarea,optgroup{font-family:inherit}
 .ptab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem;margin:.6rem 0 1rem}
 .ptab th,.ptab td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}.ptab th{background:var(--sand);color:var(--head)}
 @media(max-width:600px){.ptab,.ptab tbody,.ptab tr,.ptab td{display:block}.ptab thead{display:none}.ptab td{border:0;padding:.35rem .9rem}.ptab tr{border-bottom:1px solid var(--line);padding:.5rem 0}}
+/* v2.5 – menu complet, bandeaux plus bas, page Signaler, encadrés « Et après ? » */
+nav{gap:1.3rem}nav a{font-size:.98rem;white-space:nowrap}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
+nav a.nav-don{background:var(--orange);color:var(--ink);padding:.5rem 1.1rem;border-radius:999px}
+nav a.nav-don:hover{text-decoration:none;filter:brightness(1.05)}
+@media(max-width:1060px){
+  .bar{justify-content:space-between;gap:.5rem}
+  .burger{display:block;padding:.6rem .9rem;border:2px solid var(--head);border-radius:var(--r);font-weight:700;color:var(--head);cursor:pointer}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 4% 1rem;box-shadow:0 12px 20px rgba(0,0,0,.12)}
+  nav a{padding:1rem .3rem;border-bottom:1px solid var(--line)}
+  nav a.nav-don{text-align:center;margin-top:.8rem;border:0;padding:.85rem}
+  nav a.btn.tel{display:block;text-align:center;margin-top:.6rem;border:2px solid var(--navy);background:none;color:var(--head)}
+  #menu:checked~nav{display:flex}
+}
+.hero.small{padding:2rem 0}.hero.small h1{margin-bottom:.4rem}.hero.small p:last-child{margin-bottom:0}
+@media(max-width:800px){.hero.small{padding:1.6rem 0}}
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:2rem;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.8rem 2rem;box-shadow:0 8px 24px -20px rgba(29,42,49,.45)}
+.cta-band h2{margin-top:0}.cta-band .lead{margin-bottom:0}.cta-band .btn{flex:none}
+@media(max-width:800px){.cta-band{flex-direction:column;align-items:stretch;text-align:left;padding:1.4rem}.cta-band .btn{text-align:center}}
+.infobox{background:var(--soft);border-left:4px solid var(--orange);border-radius:12px;padding:1rem 1.3rem;margin:0 0 1.5rem}.infobox p{margin:.3rem 0}
+.after-t{margin-top:2.4rem}
+.steps6.after{margin-top:1.4rem}
+.introbar{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin-bottom:1rem}.introbar .lead{margin:0}.introbar .btn{flex:none}
+.cta-band{background:#fff}

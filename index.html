@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CASCLAA – Accueil – index.html v2.4.1 – 20/12/2026 -->
+<!-- CASCLAA – Accueil – index.html v2.5 – 20/12/2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="Images/Icon/apple-touch-icon.png">
 <link rel="preload" href="Fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2.4">
+<link rel="stylesheet" href="style.css?v=2.5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"CASCLAA – Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération","alternateName":"CASCLAA","url":"https://www.casclaa.fr/"},
@@ -31,9 +31,11 @@
     <input type="checkbox" id="menu" aria-label="Menu">
     <label class="burger" for="menu">Menu</label>
     <nav aria-label="Navigation principale">
-      <a href="#association">Qui sommes-nous ?</a>
-      <a href="#actions">Nos actions</a>
-      <a href="#savoir">Le saviez-vous ?</a>
+      <a href="#association">Qui sommes-nous ?</a>
+      <a href="Zones_intervention/">Zones d’intervention</a>
+      <a href="Signaler/">Signaler des chats</a>
+      <a href="Benevole/">Devenir bénévole</a>
+      <a href="Dons/Demande_de_dons/" class="nav-don">Faire un don</a>
       <a class="btn tel" href="tel:+33761541759">Appeler</a>
     </nav>
   </div>
@@ -111,7 +113,7 @@
   <div class="wrap">
     <h2>Comment intervenons-nous ?</h2>
     <p class="lead">Le CASCLAA intervient dans les secteurs, en accord avec les municipalités et selon les dates des arrêtés municipaux. Les chats sont capturés pour être identifiés et stérilisés, puis relâchés sur leur site de capture.</p>
-    <div class="actions-row"><a class="btn line" href="Zones_intervention/">Voir la carte des secteurs</a><a class="btn" href="#signaler">Signaler des chats errants</a></div>
+    <div class="actions-row"><a class="btn line" href="Zones_intervention/">Voir la carte des secteurs</a><a class="btn" href="Signaler/">Signaler des chats errants</a></div>
     <h3 class="sub">Un parcours de prise en charge responsable</h3>
     <p>Nous intervenons de manière coordonnée pour protéger durablement les chats libres et respecter leur lieu de vie. Ce parcours s’inscrit dans le cadre de la subvention faite par la mairie.</p>
     <ol class="steps6">
@@ -128,7 +130,7 @@
   </div>
 </section>
 
-<section id="comprendre">
+<section id="comprendre" class="sand">
   <div class="wrap">
     <h2>Mieux comprendre les chats libres</h2>
     <p class="lead">Un chat libre vit dehors, généralement au sein d’une colonie, sur un lieu qu’il connaît. Il ne doit pas être confondu avec un chat perdu, qui peut avoir besoin de retrouver son foyer, ni avec un chat abandonné, qui nécessite une prise en charge adaptée.</p>
@@ -137,7 +139,7 @@
   </div>
 </section>
 
-<section id="savoir" class="sand">
+<section id="savoir">
   <div class="wrap two">
     <div>
       <h2>Le saviez-vous ?</h2>
@@ -152,60 +154,33 @@
   </div>
 </section>
 
-<section id="signaler">
+<section id="signaler" class="sand">
   <div class="wrap">
-    <h2>Signaler une colonie de chats errants sur la voie publique</h2>
-    <p class="lead">Nous intervenons à Angers et Soulaire-et-Bourg, sans prise en charge automatique.</p>
-    <p>Pour toute urgence vétérinaire ou danger immédiat, nous vous invitons à contacter les services compétents.</p>
-    <form class="form js-form" id="colonie-form" data-subject="Signalement de colonie – casclaa.fr" data-success="Votre signalement a bien été transmis. Nous reviendrons vers vous." novalidate>
-      <p class="note full" style="margin:0">Les champs marqués d’un * sont obligatoires.</p>
-      <div class="field" data-req data-kind="text"><label for="c-nom">Nom ou prénom *</label><input id="c-nom" name="Nom ou prénom" type="text" autocomplete="name"><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="email"><label for="c-email">Adresse e-mail *</label><input id="c-email" name="email" type="email" autocomplete="email"><p class="err" hidden></p></div>
-      <div class="field"><label for="c-tel">Téléphone</label><input id="c-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
-      <div class="field" data-req data-kind="text"><label for="c-lieu">Commune et lieu précis ou repère *</label><input id="c-lieu" name="Commune et lieu précis ou repère" type="text" autocomplete=""><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="text"><label for="c-nb">Nombre estimé de chats et présence de chatons *</label><input id="c-nb" name="Nombre de chats et chatons" type="text" autocomplete=""><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="text"><label for="c-etat">État sanitaire apparent et habitudes de nourrissage *</label><select id="c-etat" name="État sanitaire et nourrissage">
-        <option>Pas d’élément particulier observé</option><option>Chats en bonne santé, nourris régulièrement</option><option>Chats en bonne santé, nourrissage occasionnel ou inconnu</option><option>Chats amaigris, blessés ou malades</option></select><p class="err" hidden></p></div>
-      <div class="field full" data-req data-kind="text"><label for="c-desc">Description de la situation *</label><textarea id="c-desc" name="Description de la situation"></textarea><p class="err" hidden></p></div>
-      <div class="field full"><label for="c-photo">Lien vers une photo (facultatif)</label><input id="c-photo" name="Lien vers une photo" type="url" autocomplete=""></div>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <div class="full"><button class="btn" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lab">Envoyer le signalement</span></button><p class="status" role="status" aria-live="polite"></p>
-        <p class="note">Ces informations servent uniquement à traiter votre signalement. Elles sont transmises par mail à l’association via le service Web3Forms.</p></div>
-    </form>
+    <div class="cta-band">
+      <div>
+        <h2>Vous avez repéré des chats errants ?</h2>
+        <p class="lead">Signalez-nous la colonie : lieu, nombre de chats, état sanitaire. Nous intervenons à Angers et Soulaire-et-Bourg.</p>
+      </div>
+      <a class="btn" href="Signaler/">Signaler des chats errants</a>
+    </div>
   </div>
 </section>
 
-<section id="don" class="sand">
+<section id="don">
   <div class="wrap">
     <div class="don">
       <div>
         <h2>Votre don aide les chats libres d’Angers</h2>
         <p>Le CASCLAA est une association reconnue d’intérêt général. Tout don est déductible de l’impôt à hauteur de 66 %.</p>
         <ul class="list"><li>Achat de nourriture et de matériel</li><li>Frais vétérinaires des chats non identifiés au nom de la commune</li><li>Soins vétérinaires non pris en charge par la subvention des communes</li></ul>
-        <p style="margin-top:1.2rem"><a class="btn ghost" href="Dons/Simulateur_fiscal_dons/">Faire une simulation de don</a><a class="btn" href="#don-form">Faire une demande de don</a></p>
+        <p style="margin-top:1.2rem"><a class="btn ghost" href="Dons/Simulateur_fiscal_dons/">Faire une simulation de don</a><a class="btn" href="Dons/Demande_de_dons/">Faire une demande de don</a></p>
       </div>
       <div><div class="big">66 %</div><p>de votre don déductible de l’impôt, dans les limites prévues par la loi.</p><p><a href="https://www.economie.gouv.fr/particuliers/gerer-mon-argent/beneficier-daides-et-de-reductions-dimpots/dons-aux-associations-quelle-reduction-dimpot-avez-vous-droit" target="_blank" rel="noopener">Comprendre la réduction d’impôt</a></p></div>
     </div>
-    <h3 style="margin-top:2.5rem">Faire une demande de don par virement</h3>
-    <p class="lead">Écrivez-nous à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a> ou remplissez ce formulaire : nous vous envoyons notre RIB par mail, puis vous effectuez un virement.</p>
-    <form class="form js-form" id="don-form" data-subject="Demande de don – casclaa.fr" data-success="Votre demande a bien été transmise. Nous vous enverrons notre RIB par mail." novalidate>
-      <p class="note full" style="margin:0">Les champs marqués d’un * sont obligatoires.</p>
-      <div class="field" data-req data-kind="text"><label for="prenom">Prénom *</label><input id="prenom" name="Prénom" type="text" autocomplete="given-name"><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="text"><label for="nom">Nom *</label><input id="nom" name="Nom" type="text" autocomplete="family-name"><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="email"><label for="email">Adresse mail *</label><input id="email" name="email" type="email" autocomplete="email"><p class="err" hidden></p></div>
-      <div class="field" data-req data-kind="amount"><label for="montant">Montant du don (en euros) *</label>
-<div class="amount"><input id="montant" name="Montant du don (euros)" type="text" inputmode="numeric" maxlength="6" value="10" data-prefill="montant"><span class="eur">€</span>
-<span class="spin"><button type="button" data-step="1" aria-label="Augmenter de 1 euro">▲</button><button type="button" data-step="-1" aria-label="Diminuer de 1 euro">▼</button></span></div><p class="err" hidden></p></div>
-      <div class="field"><label for="tel">Téléphone</label><input id="tel" name="Téléphone" type="tel" autocomplete="tel"></div>
-      <div class="field"><label for="adresse">Adresse <span class="note">(utile pour le reçu fiscal)</span></label><input id="adresse" name="Adresse" type="text" autocomplete="street-address"></div>
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <div class="full"><button class="btn" type="submit"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.35-9.6-9.03C.77 8.8 2.6 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 4 0 5.83 4.3 4.2 7.47C19.2 16.65 12 21 12 21z"/></svg><span class="lab">Envoyer ma demande</span></button><p class="status" role="status" aria-live="polite"></p>
-        <p class="note">Ces informations servent uniquement à vous envoyer notre RIB et à établir votre reçu fiscal. Elles sont transmises par mail à l’association via le service Web3Forms.</p></div>
-    </form>
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="sand">
   <div class="wrap contact">
     <div>
       <h2>Nous contacter</h2>
@@ -227,6 +202,7 @@
         <li><a href="#association">Qui sommes-nous ?</a></li>
         <li><a href="#actions">Nos actions</a></li>
         <li><a href="Zones_intervention/">Zones d’intervention</a></li>
+        <li><a href="Signaler/">Signaler des chats errants</a></li>
         <li><a href="Benevole/">Devenir bénévole</a></li>
         <li><a href="#don">Faire un don</a></li>
         <li><a href="#contact">Contact</a></li></ul></div>
@@ -243,7 +219,6 @@
     </div>
   </div>
 </footer>
-<script src="formulaires.js?v=1.2"></script>
 <script src="cookies.js?v=1.1"></script>
 </body>
 </html>

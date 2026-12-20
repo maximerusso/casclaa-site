@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- CASCLAA – Signaler des chats errants – index.html v1.0 – 20/12/2026 -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler des chats errants – CASCLAA</title>
+<meta name="description" content="Signalez au CASCLAA une colonie de chats errants à Angers ou Soulaire-et-Bourg : lieu, nombre de chats, état sanitaire, nourrissage.">
+<link rel="canonical" href="https://www.casclaa.fr/Signaler/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Signaler des chats errants – CASCLAA">
+<meta property="og:url" content="https://www.casclaa.fr/Signaler/">
+<link rel="icon" href="../Images/Icon/favicon.ico" sizes="48x48">
+<link rel="icon" href="../Images/Icon/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../Images/Icon/apple-touch-icon.png">
+<link rel="preload" href="../Fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../Fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=2.5">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html"><img src="../Images/Logo/logo_casclaa.jpg" alt="">CASCLAA</a>
+    <input type="checkbox" id="menu" aria-label="Menu">
+    <label class="burger" for="menu">Menu</label>
+    <nav aria-label="Navigation principale">
+      <a href="../index.html#association">Qui sommes-nous ?</a>
+      <a href="../Zones_intervention/">Zones d’intervention</a>
+      <a href="../Signaler/" aria-current="page">Signaler des chats</a>
+      <a href="../Benevole/">Devenir bénévole</a>
+      <a href="../Dons/Demande_de_dons/" class="nav-don">Faire un don</a>
+      <a class="btn tel" href="tel:+33761541759">Appeler</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero small"><div class="wrap"><div><p class="kicker">CASCLAA</p><h1>Signaler des chats errants</h1>
+<p>Vous avez repéré une colonie de chats errants sur la voie publique ? Décrivez-nous la situation : nous étudions chaque signalement.</p></div></div></div>
+<section><div class="wrap" style="max-width:900px">
+  <div class="infobox">
+    <p><strong>Où intervenons-nous ?</strong> À Angers (<a href="../Zones_intervention/">voir les quartiers concernés</a>) et à Soulaire-et-Bourg. Un signalement n’entraîne pas une prise en charge automatique.</p>
+    <p><strong>Urgence ?</strong> Pour un animal blessé ou un danger immédiat, contactez un vétérinaire ou les services compétents.</p>
+  </div>
+  <form class="form js-form" id="colonie-form" data-subject="Signalement de colonie – casclaa.fr" data-success="Votre signalement a bien été transmis. Nous reviendrons vers vous." novalidate>
+      <p class="note full" style="margin:0">Les champs marqués d’un * sont obligatoires.</p>
+      <div class="field" data-req data-kind="text"><label for="c-nom">Nom ou prénom *</label><input id="c-nom" name="Nom ou prénom" type="text" autocomplete="name"><p class="err" hidden></p></div>
+      <div class="field" data-req data-kind="email"><label for="c-email">Adresse e-mail *</label><input id="c-email" name="email" type="email" autocomplete="email"><p class="err" hidden></p></div>
+      <div class="field"><label for="c-tel">Téléphone</label><input id="c-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
+      <div class="field" data-req data-kind="text"><label for="c-lieu">Commune et lieu précis ou repère *</label><input id="c-lieu" name="Commune et lieu précis ou repère" type="text" autocomplete=""><p class="err" hidden></p></div>
+      <div class="field" data-req data-kind="text"><label for="c-nb">Nombre estimé de chats et présence de chatons *</label><input id="c-nb" name="Nombre de chats et chatons" type="text" autocomplete=""><p class="err" hidden></p></div>
+      <div class="field" data-req data-kind="text"><label for="c-etat">État sanitaire apparent et habitudes de nourrissage *</label><select id="c-etat" name="État sanitaire et nourrissage">
+        <option>Pas d’élément particulier observé</option><option>Chats en bonne santé, nourris régulièrement</option><option>Chats en bonne santé, nourrissage occasionnel ou inconnu</option><option>Chats amaigris, blessés ou malades</option></select><p class="err" hidden></p></div>
+      <div class="field full" data-req data-kind="text"><label for="c-desc">Description de la situation *</label><textarea id="c-desc" name="Description de la situation"></textarea><p class="err" hidden></p></div>
+      <div class="field full"><label for="c-photo">Lien vers une photo (facultatif)</label><input id="c-photo" name="Lien vers une photo" type="url" autocomplete=""></div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div class="full"><button class="btn" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lab">Envoyer le signalement</span></button><p class="status" role="status" aria-live="polite"></p>
+        <p class="note">Ces informations servent uniquement à traiter votre signalement. Elles sont transmises par mail à l’association via le service Web3Forms.</p></div>
+    </form>
+  <h2 class="after-t">Et après ?</h2>
+  <ol class="steps6 after">
+    <li><b>Nous étudions votre signalement</b><span>Lieu, nombre de chats, état sanitaire et nourrissage.</span></li>
+    <li><b>Nous revenons vers vous</b><span>Par mail ou par téléphone, pour préciser la situation.</span></li>
+    <li><b>Nous organisons l’intervention</b><span>Selon le secteur et les arrêtés municipaux : capture, stérilisation, identification, puis retour des chats sur leur lieu de vie.</span></li>
+  </ol>
+  <div class="actions-row"><a class="btn line" href="../Zones_intervention/">Voir la carte des secteurs</a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>CASCLAA</h3><p>Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération</p><p class="ids">Association loi 1901 · RNA W491013574 · SIREN 794 120 766</p></div>
+      <div><h3>Le site</h3><ul>
+        <li><a href="../index.html#association">Qui sommes-nous ?</a></li>
+        <li><a href="../index.html#actions">Nos actions</a></li>
+        <li><a href="../Zones_intervention/">Zones d’intervention</a></li>
+        <li><a href="../Signaler/">Signaler des chats errants</a></li>
+        <li><a href="../Benevole/">Devenir bénévole</a></li>
+        <li><a href="../index.html#don">Faire un don</a></li>
+        <li><a href="../index.html#contact">Contact</a></li></ul></div>
+      <div><h3>Informations</h3><details id="mentions"><summary>Mentions légales</summary>
+        <p><strong>Éditeur :</strong> CASCLAA, promenade de la Baumette, 49000 Angers. SIRET du siège : 794 120 766 00033.</p>
+        <p><strong>Responsable de la publication :</strong> Catherine RUSSO, présidente.</p>
+        <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+        <p>Les informations saisies dans les formulaires (don, signalement, candidature de bénévole) sont transmises par mail à l’association via le service Web3Forms et servent uniquement à traiter votre demande.</p></details>
+        <p class="ckl"><a href="../Cookies/">Cookies et confidentialité</a> · <a href="../Cookies/" class="js-cookies">Gérer les cookies</a></p></div>
+    </div>
+    <div class="fr">
+      <svg width="33" height="22" viewBox="0 0 3 2" role="img" aria-label="Drapeau français"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
+      <span>Association française · © 2026 CASCLAA</span>
+    </div>
+  </div>
+</footer>
+<script src="../formulaires.js?v=1.2"></script>
+<script src="../cookies.js?v=1.1"></script>
+</body>
+</html>
