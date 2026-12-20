@@ -1,11 +1,11 @@
-/* CASCLAA – cookies.js v1.0 – 20/12/2026 – Bandeau de consentement et mesure d'audience (Google Analytics 4).
+/* CASCLAA – cookies.js v1.1 – 20/12/2026 – Bandeau de consentement et mesure d'audience (Google Analytics 4).
    Cookies nécessaires : aucun cookie, seulement la mémorisation du choix dans le navigateur (exempté de consentement).
    Cookies facultatifs : Google Analytics 4 (_ga, _ga_<ID>), chargés UNIQUEMENT après « Tout accepter » ou activation dans « Je choisis ».
-   Choix accepté : gardé 13 mois. Choix refusé : gardé 6 mois, puis la question est reposée. */
+   Choix accepté ou refusé : gardé 6 mois (recommandation CNIL), puis la question est reposée. */
 (function(){
   var GA_ID='G-SNLHWVW37N';            /* ← ID de mesure GA4 de www.casclaa.fr */
   var KEY='casclaa_consent', VERSION=1;
-  var DAYS_OK=395, DAYS_NO=182;        /* 13 mois / 6 mois */
+  var DAYS_OK=182, DAYS_NO=182;        /* 6 mois / 6 mois */
   var active=/^G-[A-Z0-9]{6,}$/.test(GA_ID)&&GA_ID!=='G-XXXXXXXXXX';
   var root=(function(){var s=document.currentScript&&document.currentScript.getAttribute('src')||'';return s.replace(/cookies\.js.*$/,'');})();
   var policy=root+'Cookies/';
@@ -23,7 +23,7 @@
     if(!active||gaLoaded)return;gaLoaded=true;window['ga-disable-'+GA_ID]=false;
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('js',new Date());
-    gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:34128000});
+    gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15724800});
     var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
     queue.forEach(function(q){gtag('event',q[0],q[1]);});queue=[];
   }
@@ -58,7 +58,7 @@
       '<p class="ck-p">Nous utilisons des cookies de mesure d’audience (Google Analytics) pour savoir combien de personnes consultent le site, quelles pages les intéressent et d’où elles viennent, afin de l’améliorer. Ils ne sont déposés qu’avec votre accord. Refuser n’empêche pas d’utiliser le site.</p>'+
       '<div class="ck-cat" hidden>'+
         '<div class="ck-row"><div><b>Nécessaires</b><span>Mémorisent votre choix sur les cookies. Toujours actifs : sans eux, cette question vous serait reposée à chaque page.</span></div><span class="ck-on">Toujours actifs</span></div>'+
-        '<label class="ck-row"><div><b>Mesure d’audience (Google Analytics)</b><span>Pages vues, durée de visite, provenance, ville et type d’appareil, de façon statistique. Cookies <code>_ga</code> et <code>_ga_…</code>, 13 mois maximum.</span></div><input type="checkbox" class="ck-sw" id="ck-ga"'+(c&&c.analytics?' checked':'')+'></label>'+
+        '<label class="ck-row"><div><b>Mesure d’audience (Google Analytics)</b><span>Pages vues, durée de visite, provenance, ville et type d’appareil, de façon statistique. Cookies <code>_ga</code> et <code>_ga_…</code>, 6 mois maximum.</span></div><input type="checkbox" class="ck-sw" id="ck-ga"'+(c&&c.analytics?' checked':'')+'></label>'+
       '</div>'+
       '<div class="ck-b">'+
         '<button type="button" class="ck-btn ck-yes">Tout accepter</button>'+
