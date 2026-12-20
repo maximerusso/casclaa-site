@@ -1,4 +1,4 @@
-/* CASCLAA – zones.js v1.2.1 – 19/12/2026 – Carte des rues de l'arrêté municipal AR-2026-5 (Angers).
+/* CASCLAA – zones.js v1.2.2 – 20/12/2026 – Carte des rues de l'arrêté municipal AR-2026-5 (Angers).
    Fond de carte OpenStreetMap ; tracés des rues lus dans rues.json (extrait OpenStreetMap), sans appel à un serveur extérieur.
    Noms des rues corrigés d'après le fichier de correspondance (Base Adresse Nationale + vérifications).
    Pour une nouvelle année : mettre à jour la liste Q, régénérer rues.json et changer la date dans fetch('rues.json?v=…'). */
@@ -37,7 +37,7 @@
     items.forEach(function(l,i){var ok=!v||norm(Q[i].n).indexOf(v)>-1||Q[i].r.some(function(r){return norm(r).indexOf(v)>-1;});l.hidden=!ok;if(ok)shown++;});
     $('znores').hidden=shown>0;
   });
-  fetch('rues.json?v=2026-12-19').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  fetch('rues.json?v=2026-12-20').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
     var found={},all=L.featureGroup();
     Object.keys(d.rues).forEach(function(nom){var k=norm(nom),idx=index[k];if(!idx)return;found[k]=1;
       d.rues[nom].forEach(function(enc){
