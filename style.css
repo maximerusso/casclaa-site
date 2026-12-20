@@ -1,4 +1,4 @@
-/* CASCLAA – style.css v2.5 – 20/12/2026 – couleurs modifiables ici. */
+/* CASCLAA – style.css v2.6 – 20/12/2026 – couleurs modifiables ici. */
 /* Polices du site, hébergées dans /Fonts (licence SIL OFL) : aucune police de l'ordinateur du visiteur n'est utilisée. */
 @font-face{font-family:"Fraunces";src:url("Fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 @font-face{font-family:"Inter";src:url("Fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
@@ -243,3 +243,15 @@ nav a.nav-don:hover{text-decoration:none;filter:brightness(1.05)}
 .steps6.after{margin-top:1.4rem}
 .introbar{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin-bottom:1rem}.introbar .lead{margin:0}.introbar .btn{flex:none}
 .cta-band{background:#fff}
+/* v2.6 – menu : page en cours en pastille beige, « Faire un don » en contour (plein sur les pages de dons) */
+nav{gap:.35rem}
+nav a{padding:.45rem .8rem;border-radius:999px}
+nav a:hover{text-decoration:none;background:var(--bg)}
+nav a[aria-current=page]{text-decoration:none;background:var(--sand);color:var(--head)}
+nav a.nav-don{background:none;border:2px solid var(--orange);color:var(--head);padding:.4rem 1rem;margin-left:.4rem}
+nav a.nav-don:hover{background:var(--soft);filter:none}
+nav a.nav-don[aria-current=page]{background:var(--orange);color:var(--ink)}
+@media(max-width:1060px){
+  nav a{border-radius:10px;padding:.85rem .8rem;border-bottom:0;margin:.1rem 0}
+  nav a.nav-don{margin:.8rem 0 0;text-align:center;padding:.8rem}
+}
