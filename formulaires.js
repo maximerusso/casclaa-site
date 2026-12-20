@@ -1,4 +1,4 @@
-/* CASCLAA – formulaires.js v1.1 – 19/12/2026 – formulaires, envoyés par mail via Web3Forms (web3forms.com).
+/* CASCLAA – formulaires.js v1.2 – 20/12/2026 – formulaires, envoyés par mail via Web3Forms (web3forms.com).
    Clé d'accès Web3Forms : à modifier ICI seulement (tous les formulaires). Les mails arrivent à l'adresse liée à cette clé.
    Cette clé peut être publique : elle permet seulement d'envoyer des messages vers cette adresse. */
 var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
@@ -37,7 +37,17 @@ var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
       var fire=function(){i.dispatchEvent(new Event('input',{bubbles:true}));};
       i.addEventListener('input',function(){var c=i.value.replace(/\D/g,'');if(c!==i.value)i.value=c;});
       function step(d){i.value=Math.max(1,(parseInt(i.value||'0',10)||0)+d);fire();}
-      a.querySelectorAll('.spin button').forEach(function(bt){bt.addEventListener('click',function(){step(parseInt(bt.dataset.step,10));});});
+      /* Flèches ▲ ▼ : un appui = 1 €, appui maintenu = le montant continue de changer, de plus en plus vite. */
+      var rt=null,stopRep=function(){clearTimeout(rt);rt=null;};
+      a.querySelectorAll('.spin button').forEach(function(bt){
+        var d=parseInt(bt.dataset.step,10);
+        bt.addEventListener('pointerdown',function(e){if(e.button!==0)return;e.preventDefault();stopRep();step(d);var n=0;
+          rt=setTimeout(function rep(){step(d);n++;rt=setTimeout(rep,n>25?30:n>10?60:110);},400);});
+        ['pointerup','pointerleave','pointercancel','blur'].forEach(function(ev){bt.addEventListener(ev,stopRep);});
+        bt.addEventListener('contextmenu',function(e){e.preventDefault();});
+        bt.addEventListener('click',function(e){if(e.detail===0)step(d);});
+      });
+      window.addEventListener('pointerup',stopRep);
       i.addEventListener('keydown',function(e){if(e.key==='ArrowUp'){e.preventDefault();step(1);}if(e.key==='ArrowDown'){e.preventDefault();step(-1);}});
       if(i.dataset.prefill){var q=new URLSearchParams(location.search).get(i.dataset.prefill);if(/^\d{1,6}$/.test(q||'')&&+q>=1)i.value=q;}
     });
@@ -46,7 +56,7 @@ var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
       e.preventDefault();attempted=true;st.className='status';st.textContent='';
       var first=null;boxes.forEach(function(b){if(!check(b)&&!first)first=b;});
       if(first){var f=first.querySelector('input,textarea,select');if(f)f.focus();return;}
-      var btn=form.querySelector('button[type=submit]'),old=btn.textContent;btn.disabled=true;btn.textContent='Envoi en cours…';
+      var btn=form.querySelector('button[type=submit]'),old=btn.innerHTML,lab=btn.querySelector('.lab')||btn;btn.disabled=true;lab.textContent='Envoi en cours…';
       var data={access_key:WEB3FORMS_KEY,subject:form.dataset.subject,from_name:'Site casclaa.fr',botcheck:!!((form.elements._honey||{}).value)};
       [].forEach.call(form.elements,function(el){
         if(!el.name||el.name.charAt(0)==='_'||el.type==='submit'||el.type==='button'||el.type==='reset')return;
@@ -62,10 +72,10 @@ var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(x){}
           if(!r.ok||!j||j.success!==true)throw new Error('HTTP '+r.status+' – '+((j&&j.message)||t.slice(0,200)||'réponse vide'));return j;});})
-        .then(function(){stopSlow();st.className='status ok';st.textContent=form.dataset.success;form.reset();st.textContent=form.dataset.success;st.className='status ok';st.scrollIntoView({block:'center'});})
+        .then(function(){stopSlow();var ev={'colonie-form':'signalement_envoye','don-form':'demande_don_envoyee','benevole-form':'candidature_benevole_envoyee'}[form.id];if(ev&&window.casclaaTrack)window.casclaaTrack(ev);st.className='status ok';st.textContent=form.dataset.success;form.reset();st.textContent=form.dataset.success;st.className='status ok';st.scrollIntoView({block:'center'});})
         .catch(function(er){stopSlow();console.error(er);st.className='status ko';st.innerHTML='L’envoi a échoué. Écrivez-nous directement à <a href="mailto:casclaa49@gmail.com">casclaa49@gmail.com</a>.';
           var d=document.createElement('small');d.style.display='block';d.style.fontWeight='400';d.textContent='Détail technique : '+(er&&er.message?er.message:er);st.appendChild(d);})
-        .finally(function(){btn.disabled=false;btn.textContent=old;});
+        .finally(function(){btn.disabled=false;btn.innerHTML=old;});
     });
   });
 })();

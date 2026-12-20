@@ -1,4 +1,4 @@
-/* CASCLAA – simulateur.js v1.1 – 19/12/2026 – Simulateur de réduction d'impôt – dons à CASCLAA (66 %, article 200 du CGI). Estimation indicative. */
+/* CASCLAA – simulateur.js v1.2 – 20/12/2026 – Simulateur de réduction d'impôt – dons à CASCLAA (66 %, article 200 du CGI). Estimation indicative. */
 (function(){
   var $=function(i){return document.getElementById(i);};
   var fmt=function(v,d){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d}).format(v||0);};
@@ -45,6 +45,11 @@
   window.addEventListener('pointerup',stopRep);
   rev.addEventListener('input',calc);imp.addEventListener('input',calc);
   tog.addEventListener('change',function(){$('box').classList.toggle('show',tog.checked);calc();});
+  /* Mesure d'audience (seulement si le visiteur a accepté les cookies) : simulateur utilisé, clic vers la demande. */
+  var used=false,track=function(n){if(window.casclaaTrack)window.casclaaTrack(n);};
+  var sim=document.querySelector('.sim')||document.body;
+  ['input','click'].forEach(function(ev){sim.addEventListener(ev,function(e){if(used||!e.isTrusted||(e.target.closest&&e.target.closest('#lien-demande')))return;used=true;track('simulateur_utilise');},true);});
+  if(lien)lien.addEventListener('click',function(){track('simulateur_clic_demande');});
   $('reset').addEventListener('click',function(){rev.value=18000;imp.value=500;tog.checked=false;$('box').classList.remove('show');setAmount(50,false);});
   $('copy').addEventListener('click',function(){
     var t='Mémo don au CASCLAA (réduction d’impôt de 66 %)\n• Montant du don à reporter en case 7UF : '+$('case').textContent+'\n• Réduction d’impôt estimée : '+$('red').textContent+'\n• Coût réel après réduction : '+$('cout').textContent;

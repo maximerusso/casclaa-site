@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CASCLAA – Accueil – index.html v2.3.2 – 19/12/2026 -->
+<!-- CASCLAA – Accueil – index.html v2.4 – 20/12/2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="Images/Icon/apple-touch-icon.png">
 <link rel="preload" href="Fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2.3">
+<link rel="stylesheet" href="style.css?v=2.4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"CASCLAA – Comité d’Actions pour la Stérilisation des Chats Libres d’Angers et Agglomération","alternateName":"CASCLAA","url":"https://www.casclaa.fr/"},
@@ -169,7 +169,7 @@
       <div class="field full" data-req data-kind="text"><label for="c-desc">Description de la situation *</label><textarea id="c-desc" name="Description de la situation"></textarea><p class="err" hidden></p></div>
       <div class="field full"><label for="c-photo">Lien vers une photo (facultatif)</label><input id="c-photo" name="Lien vers une photo" type="url" autocomplete=""></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <div class="full"><button class="btn" type="submit">Envoyer le signalement</button><p class="status" role="status" aria-live="polite"></p>
+      <div class="full"><button class="btn" type="submit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lab">Envoyer le signalement</span></button><p class="status" role="status" aria-live="polite"></p>
         <p class="note">Ces informations servent uniquement à traiter votre signalement. Elles sont transmises par mail à l’association via le service Web3Forms.</p></div>
     </form>
   </div>
@@ -199,7 +199,7 @@
       <div class="field"><label for="tel">Téléphone</label><input id="tel" name="Téléphone" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="adresse">Adresse <span class="note">(utile pour le reçu fiscal)</span></label><input id="adresse" name="Adresse" type="text" autocomplete="street-address"></div>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <div class="full"><button class="btn" type="submit">Envoyer ma demande</button><p class="status" role="status" aria-live="polite"></p>
+      <div class="full"><button class="btn" type="submit"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.2-4.35-9.6-9.03C.77 8.8 2.6 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 4 0 5.83 4.3 4.2 7.47C19.2 16.65 12 21 12 21z"/></svg><span class="lab">Envoyer ma demande</span></button><p class="status" role="status" aria-live="polite"></p>
         <p class="note">Ces informations servent uniquement à vous envoyer notre RIB et à établir votre reçu fiscal. Elles sont transmises par mail à l’association via le service Web3Forms.</p></div>
     </form>
   </div>
@@ -234,7 +234,8 @@
         <p><strong>Éditeur :</strong> CASCLAA, promenade de la Baumette, 49000 Angers. SIRET du siège : 794 120 766 00033.</p>
         <p><strong>Responsable de la publication :</strong> Catherine RUSSO, présidente.</p>
         <p><strong>Hébergeur :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
-        <p>Ce site ne dépose pas de cookies de suivi. Les informations saisies dans les formulaires (don, signalement, candidature de bénévole) sont transmises par mail à l’association via le service Web3Forms et servent uniquement à traiter votre demande.</p></details></div>
+        <p>Les informations saisies dans les formulaires (don, signalement, candidature de bénévole) sont transmises par mail à l’association via le service Web3Forms et servent uniquement à traiter votre demande.</p></details>
+        <p class="ckl"><a href="Cookies/">Cookies et confidentialité</a> · <a href="Cookies/" class="js-cookies">Gérer les cookies</a></p></div>
     </div>
     <div class="fr">
       <svg width="33" height="22" viewBox="0 0 3 2" role="img" aria-label="Drapeau français"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>
@@ -242,6 +243,7 @@
     </div>
   </div>
 </footer>
-<script src="formulaires.js?v=1.1"></script>
+<script src="formulaires.js?v=1.2"></script>
+<script src="cookies.js?v=1.0"></script>
 </body>
 </html>

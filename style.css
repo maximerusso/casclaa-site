@@ -1,4 +1,4 @@
-/* CASCLAA – style.css v2.3 – 19/12/2026 – couleurs modifiables ici. */
+/* CASCLAA – style.css v2.4 – 20/12/2026 – couleurs modifiables ici. */
 /* Polices du site, hébergées dans /Fonts (licence SIL OFL) : aucune police de l'ordinateur du visiteur n'est utilisée. */
 @font-face{font-family:"Fraunces";src:url("Fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 @font-face{font-family:"Inter";src:url("Fonts/inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
@@ -173,3 +173,49 @@ button,input,select,textarea,optgroup{font-family:inherit}
 @media(max-width:1000px){.steps6{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.steps6{grid-template-columns:1fr}}
 #comprendre{border-top:1px solid var(--line)}
+/* v2.4 – formulaires au style du simulateur de dons */
+.form{border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px -20px rgba(29,42,49,.45)}
+.step{border-radius:16px;box-shadow:0 8px 24px -20px rgba(29,42,49,.45)}
+.num{border-radius:50%}
+.field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=url],.field textarea,.field select{border:1.5px solid #c9bfae;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.field input[type=text]:focus,.field input[type=email]:focus,.field input[type=tel]:focus,.field input[type=url]:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(78,103,116,.18)}
+.amount{border:1.5px solid #c9bfae;border-radius:12px}.amount:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(78,103,116,.18)}
+.amount input{font-weight:700;color:var(--ink)}
+.spin button{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.opt,.consent{border:1.5px solid #c9bfae;border-radius:12px}
+.opt:has(input:checked){border-color:var(--navy);background:#eaf0f3}
+.form .btn[type=submit],.submitbar .btn[type=submit]{background:#10b981;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:.55rem}
+.form .btn[type=submit]:hover,.submitbar .btn[type=submit]:hover{background:#0ea371}
+.btn .heart,.btn .ico{width:1.15em;height:1.15em;flex-shrink:0}.btn .heart{fill:currentColor}
+.status.ok{color:#0b7a55}
+@media(max-width:800px){.form .btn[type=submit],.submitbar .btn[type=submit]{display:flex;width:100%}}
+/* v2.4 – bandeau cookies */
+.ck{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100% - 24px));z-index:2000;font-family:var(--f-body)}
+.ck-in{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px -18px rgba(29,42,49,.55);padding:1.4rem 1.6rem 1.1rem;max-height:calc(100vh - 32px);overflow:auto}
+.ck-t{font:700 1.2rem var(--f-head);color:var(--head);text-align:center;margin:0 2rem .8rem}
+.ck-p{font-size:.95rem;line-height:1.55;color:var(--text);margin:0 0 1rem}
+.ck-x{position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.ck-x svg{width:22px;height:22px;stroke:var(--head);stroke-width:2.6;stroke-linecap:round;fill:none}.ck-x:hover{background:var(--sand)}
+.ck-b{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.ck-btn{font:inherit;font-weight:600;font-size:1rem;padding:.85rem .6rem;border-radius:10px;cursor:pointer;border:1.5px solid #e4dccd;background:var(--bg);color:var(--head)}
+.ck-btn:hover{border-color:var(--navy)}
+.ck-btn:focus-visible,.ck-x:focus-visible,.ck-sw:focus-visible{outline:3px solid rgba(78,103,116,.45);outline-offset:2px}
+.ck-yes{background:var(--head);border-color:var(--head);color:#fff}.ck-yes:hover{background:#1d3340}
+.ck.open .ck-b{grid-template-columns:repeat(3,1fr)}
+.ck-l{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin:.9rem 0 0;font-size:.88rem}
+.ck-l a{color:var(--navy);text-decoration:underline}
+.ck-cat{border-top:1px solid var(--line);margin:0 0 1rem}
+.ck-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck-row b{display:block;color:var(--head);font-size:.98rem}.ck-row span{display:block;font-size:.86rem;color:var(--muted,#5b6b73);line-height:1.45;margin-top:.15rem}
+.ck-row code{font-size:.82rem}
+.ck-on{flex:none;font-size:.8rem!important;font-weight:700;color:#0b7a55!important;background:#e3f6ee;border-radius:999px;padding:.3rem .7rem;margin:0!important}
+.ck-sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:26px;border-radius:999px;background:#c9bfae;position:relative;cursor:pointer;transition:background .15s;margin:0}
+.ck-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ck-sw:checked{background:#10b981}.ck-sw:checked::after{transform:translateX(20px)}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.ck{bottom:8px}.ck-in{padding:1.2rem 1rem 1rem}.ck-b{grid-template-columns:1fr}.ck-t{font-size:1.1rem}}
+.ckl{margin:.8rem 0 0;font-size:.92rem}.ckl a{color:inherit;text-decoration:underline}
+.policy h2{margin-top:2.4rem}.policy h3{margin:1.6rem 0 .5rem}
+.ptab{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem;margin:.6rem 0 1rem}
+.ptab th,.ptab td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}.ptab th{background:var(--sand);color:var(--head)}
+@media(max-width:600px){.ptab,.ptab tbody,.ptab tr,.ptab td{display:block}.ptab thead{display:none}.ptab td{border:0;padding:.35rem .9rem}.ptab tr{border-bottom:1px solid var(--line);padding:.5rem 0}}
