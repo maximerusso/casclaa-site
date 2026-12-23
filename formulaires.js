@@ -1,7 +1,7 @@
-/* CASCLAA – formulaires.js v1.2 – 20/12/2026 – formulaires, envoyés par mail via Web3Forms (web3forms.com).
+/* CASCLAA – formulaires.js v1.2.1 – 23/12/2026 – formulaires, envoyés par mail via Web3Forms (web3forms.com).
    Clé d'accès Web3Forms : à modifier ICI seulement (tous les formulaires). Les mails arrivent à l'adresse liée à cette clé.
    Cette clé peut être publique : elle permet seulement d'envoyer des messages vers cette adresse. */
-var WEB3FORMS_KEY='06e206cb-46fe-45ae-9c70-b473428a1f36';
+var WEB3FORMS_KEY='3409d301-7c8f-4242-afe3-9ae525fb5a35';
 (function(){
   if(location.hash==='#mentions'){var m=document.getElementById('mentions');if(m)m.open=true;}
   var REQ='* Ce champ doit être complété', RE_MAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
